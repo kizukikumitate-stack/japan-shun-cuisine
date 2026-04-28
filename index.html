@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旬 Shun — A Seasonal Atlas of Japanese Cuisine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf6ee;
+  --bg-alt: #f1ebde;
+  --bg-deep: #efe7d4;
+  --ink: #1c1c1c;
+  --ink-soft: #5a544a;
+  --ink-muted: #8a8275;
+  --line: #d8cfba;
+  --line-soft: #e6dfcd;
+  --accent: #8c2d2d;
+  --accent-soft: #b85454;
+  --gold: #b89968;
+  --gold-soft: #d4b888;
+  --sea: #cdd8db;
+  --sea-deep: #b9c7cb;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Noto Serif JP', 'Shippori Mincho', serif;
+  font-weight: 300;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.en { font-family: 'Cormorant Garamond', 'EB Garamond', serif; font-weight: 400; }
+.italic { font-style: italic; }
+
+/* Layout */
+.container { max-width: 1240px; margin: 0 auto; padding: 0 2.5rem; }
+
+/* Header */
+header {
+  border-bottom: 1px solid var(--line);
+  padding: 1.1rem 0;
+  position: sticky;
+  top: 0;
+  background: rgba(250, 246, 238, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 50;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  text-decoration: none;
+  color: inherit;
+}
+.brand-mark {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+.brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+nav ul { display: flex; gap: 2.4rem; list-style: none; }
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: color 0.25s;
+}
+nav a:hover { color: var(--accent); }
+
+/* Hero */
+.hero {
+  padding: 9rem 0 7rem;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '春';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(20rem, 40vw, 32rem);
+  color: var(--bg-alt);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-inner { position: relative; z-index: 1; }
+.hero-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--accent);
+  font-size: 1.1rem;
+  letter-spacing: 0.3em;
+  margin-bottom: 2.2rem;
+  text-transform: uppercase;
+}
+.hero-title-jp {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  margin-bottom: 1.5rem;
+  color: var(--ink);
+}
+.hero-title-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+  font-weight: 300;
+  color: var(--ink-soft);
+  margin-bottom: 3.5rem;
+  letter-spacing: 0.02em;
+}
+.hero-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.8rem;
+  padding: 1.1rem 2.4rem;
+  border-top: 1px solid var(--ink-soft);
+  border-bottom: 1px solid var(--ink-soft);
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  background: rgba(250, 246, 238, 0.7);
+}
+.hero-meta strong { color: var(--accent); font-weight: 500; font-style: italic; }
+.hero-meta .sep { color: var(--line); }
+
+/* Section heads */
+.section { padding: 7rem 0; }
+.section.alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.section-head {
+  text-align: center;
+  margin-bottom: 4.5rem;
+}
+.section-head .eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--accent);
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  margin-bottom: 1.2rem;
+  text-transform: uppercase;
+}
+.section-head h2 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.9rem;
+}
+.section-head .sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  letter-spacing: 0.05em;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  align-items: center;
+  margin-bottom: 3.5rem;
+}
+.filter-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+.filter-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  margin-right: 0.8rem;
+  text-transform: uppercase;
+}
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 0.55rem 1.1rem 0.45rem;
+  font-family: 'Shippori Mincho', serif;
+  color: var(--ink);
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.25s;
+  line-height: 1.2;
+}
+.filter-btn .en {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.22em;
+  margin-top: 0.15rem;
+  font-style: italic;
+  text-transform: uppercase;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+.filter-btn:hover .en { color: var(--accent-soft); }
+.filter-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.filter-btn.active .en { color: rgba(250, 246, 238, 0.6); }
+
+/* Map */
+.map-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.35), transparent 60%),
+    linear-gradient(180deg, var(--sea) 0%, var(--sea-deep) 100%);
+  border: 1px solid var(--line);
+  padding: 1.5rem;
+  position: relative;
+  box-shadow: inset 0 0 60px rgba(155, 175, 180, 0.25);
+}
+.map-wrap::before {
+  content: '日本';
+  position: absolute;
+  top: 1.2rem;
+  right: 1.6rem;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.4em;
+  color: var(--ink-soft);
+  opacity: 0.55;
+}
+.map-wrap::after {
+  content: 'NIPPON';
+  position: absolute;
+  bottom: 1.2rem;
+  left: 1.6rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  letter-spacing: 0.4em;
+  color: var(--ink-soft);
+  opacity: 0.55;
+}
+.map-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.geolonia-svg-map .prefecture {
+  fill: var(--bg-alt);
+  stroke: var(--ink-soft);
+  stroke-width: 0.6;
+  cursor: pointer;
+  transition: fill 0.22s ease, opacity 0.22s ease;
+}
+.geolonia-svg-map .prefecture:hover {
+  fill: var(--accent);
+}
+.geolonia-svg-map .prefecture.in-season {
+  fill: var(--gold-soft);
+}
+.geolonia-svg-map .prefecture.in-season:hover {
+  fill: var(--accent);
+}
+.geolonia-svg-map .prefecture.dimmed {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.map-legend {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.1em;
+}
+.legend-item { display: flex; align-items: center; gap: 0.6rem; }
+.legend-swatch {
+  width: 14px; height: 14px;
+  border: 1px solid var(--line);
+}
+.legend-swatch.default { background: var(--bg-alt); }
+.legend-swatch.season { background: var(--gold-soft); border-color: var(--gold); }
+
+/* Featured strip */
+.featured-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.featured-card {
+  padding: 2.5rem 2rem;
+  border-right: 1px solid var(--line);
+  cursor: pointer;
+  transition: background 0.25s;
+  text-align: center;
+}
+.featured-card:last-child { border-right: none; }
+.featured-card:hover { background: var(--bg-deep); }
+.featured-card .label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.featured-card .name-jp {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.05em;
+}
+.featured-card .name-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 1.2rem;
+}
+.featured-card .dish {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.1rem;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.featured-card .dish .en {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  font-style: italic;
+  margin-top: 0.2rem;
+  letter-spacing: 0.08em;
+}
+
+/* About */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.about-text p {
+  font-size: 1.02rem;
+  line-height: 2;
+  margin-bottom: 1.5rem;
+  color: var(--ink);
+}
+.about-text p.en {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  line-height: 1.85;
+}
+.principle {
+  border-left: 1px solid var(--accent);
+  padding-left: 2rem;
+}
+.principle h3 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.06em;
+}
+.principle h3 .en {
+  display: block;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 0.3rem;
+}
+.principle-list {
+  list-style: none;
+  margin-top: 2rem;
+}
+.principle-list li {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--line-soft);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.2rem;
+  align-items: baseline;
+}
+.principle-list li:last-child { border: none; }
+.principle-list .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--accent);
+  min-width: 1.5rem;
+}
+.principle-list .text-jp {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.05rem;
+  margin-bottom: 0.2rem;
+}
+.principle-list .text-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  letter-spacing: 0.05em;
+}
+
+/* Detail Panel */
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(560px, 95vw);
+  height: 100vh;
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  overflow-y: auto;
+  z-index: 100;
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.08);
+}
+.panel.open { transform: translateX(0); }
+.panel-inner { padding: 4rem 3.5rem 5rem; }
+.panel-close {
+  position: absolute;
+  top: 1.6rem;
+  right: 1.6rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.panel-close:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.panel-region {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+}
+.panel-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.4rem;
+}
+.panel-name-jp {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 3.4rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.6rem;
+}
+.panel-name-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.7rem;
+  color: var(--ink-soft);
+  margin-bottom: 2.5rem;
+  letter-spacing: 0.04em;
+}
+.panel-tagline {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.panel-tagline .en {
+  display: block;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  margin-top: 0.6rem;
+  letter-spacing: 0.04em;
+}
+.panel-section-head {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin: 2.5rem 0 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.panel-section-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.season-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem;
+}
+.season-card {
+  border: 1px solid var(--line);
+  padding: 1.2rem;
+  background: var(--bg-alt);
+  position: relative;
+}
+.season-card.peak {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.season-card.peak::before {
+  content: '◆ Peak Season';
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  padding: 0.2rem 0.6rem;
+  text-transform: uppercase;
+}
+.season-name {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+}
+.season-name .en {
+  font-size: 0.7rem;
+  opacity: 0.7;
+  font-style: italic;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.season-food {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-top: 0.2rem;
+  line-height: 1.4;
+}
+.season-food .en {
+  display: block;
+  font-size: 0.78rem;
+  font-style: italic;
+  opacity: 0.7;
+  margin-top: 0.2rem;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+}
+.signature-list {
+  list-style: none;
+}
+.signature-item {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.signature-item:last-child { border: none; }
+.signature-name {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.04em;
+}
+.signature-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.04em;
+}
+.signature-desc {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.8;
+}
+.panel-cta {
+  margin-top: 2.5rem;
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 1.1rem;
+  background: var(--ink);
+  color: var(--bg);
+  border: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.panel-cta:hover { background: var(--accent); }
+
+/* Backdrop */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 28, 28, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+  z-index: 90;
+}
+.backdrop.open { opacity: 1; pointer-events: auto; }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 5rem 0 2.5rem;
+  text-align: center;
+  color: var(--ink-soft);
+  background: var(--bg-alt);
+}
+.footer-mark {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 2.4rem;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.1em;
+}
+.footer-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.6rem;
+}
+.footer-meta {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 2rem;
+}
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .hero { padding: 6rem 0 4.5rem; }
+  .section { padding: 5rem 0; }
+}
+@media (max-width: 700px) {
+  .container { padding: 0 1.4rem; }
+  nav ul { gap: 1.2rem; }
+  nav a { font-size: 0.8rem; letter-spacing: 0.12em; }
+  .map-wrap { gap: 0.25rem; max-width: 100%; }
+  .pref-name { font-size: 0.6rem; letter-spacing: 0; }
+  .pref-num { font-size: 0.5rem; }
+  .panel-inner { padding: 3rem 1.5rem 4rem; }
+  .panel-name-jp { font-size: 2.6rem; }
+  .panel-name-en { font-size: 1.3rem; }
+  .season-grid { grid-template-columns: 1fr; }
+  .featured-card { border-right: none; border-bottom: 1px solid var(--line); }
+  .featured-card:last-child { border-bottom: none; }
+}
+
+/* Subtle entrance */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow, .hero-title-jp, .hero-title-en, .hero-meta {
+  animation: fadeUp 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+.hero-eyebrow { animation-delay: 0.1s; }
+.hero-title-jp { animation-delay: 0.25s; }
+.hero-title-en { animation-delay: 0.4s; }
+.hero-meta { animation-delay: 0.55s; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a href="#" class="brand">
+      <span class="brand-mark">旬</span>
+      <span class="brand-name">Shun</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#map">Atlas</a></li>
+        <li><a href="#season">In Season</a></li>
+        <li><a href="#about">Philosophy</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-eyebrow">A Seasonal Atlas of Japanese Cuisine</div>
+    <h1 class="hero-title-jp">旬を、地図で旅する。</h1>
+    <div class="hero-title-en">Travel Japan, one season &amp; one taste at a time.</div>
+    <div class="hero-meta">
+      <span>Now in season</span>
+      <span class="sep">/</span>
+      <strong id="current-season">晩春 · Late Spring</strong>
+      <span class="sep">/</span>
+      <span id="current-month">April</span>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="season">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">— Now on the Table —</div>
+      <h2>いま、旬を迎える土地</h2>
+      <div class="sub">Three prefectures whose finest moment is right now.</div>
+    </div>
+    <div class="featured-strip" id="featured-strip"></div>
+  </div>
+</section>
+
+<section class="section" id="map">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">— Forty-Seven Prefectures —</div>
+      <h2>四十七都道府県、味の地図</h2>
+      <div class="sub">Tap a prefecture to discover its season.</div>
+    </div>
+
+    <div class="filters">
+      <div class="filter-group" id="region-filters">
+        <span class="filter-label">Region</span>
+        <button class="filter-btn active" data-region="all">すべて<span class="en">All</span></button>
+        <button class="filter-btn" data-region="hokkaido">北海道<span class="en">Hokkaido</span></button>
+        <button class="filter-btn" data-region="tohoku">東北<span class="en">Tohoku</span></button>
+        <button class="filter-btn" data-region="kanto">関東<span class="en">Kanto</span></button>
+        <button class="filter-btn" data-region="chubu">中部<span class="en">Chubu</span></button>
+        <button class="filter-btn" data-region="kansai">近畿<span class="en">Kansai</span></button>
+        <button class="filter-btn" data-region="chugoku">中国<span class="en">Chugoku</span></button>
+        <button class="filter-btn" data-region="shikoku">四国<span class="en">Shikoku</span></button>
+        <button class="filter-btn" data-region="kyushu">九州・沖縄<span class="en">Kyushu</span></button>
+      </div>
+      <div class="filter-group" id="season-filters">
+        <span class="filter-label">Season</span>
+        <button class="filter-btn active" data-season="all">通年<span class="en">All</span></button>
+        <button class="filter-btn" data-season="spring">春<span class="en">Spring</span></button>
+        <button class="filter-btn" data-season="summer">夏<span class="en">Summer</span></button>
+        <button class="filter-btn" data-season="autumn">秋<span class="en">Autumn</span></button>
+        <button class="filter-btn" data-season="winter">冬<span class="en">Winter</span></button>
+      </div>
+    </div>
+
+    <div class="map-wrap" id="map-wrap"></div>
+
+    <div class="map-legend">
+      <div class="legend-item"><span class="legend-swatch default"></span>すべての都道府県 / All prefectures</div>
+      <div class="legend-item"><span class="legend-swatch season"></span>選択した旬の名産地 / In selected season</div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="about">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">— Philosophy —</div>
+      <h2>旬を尊ぶということ</h2>
+      <div class="sub">On honouring the season.</div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          日本料理の真髄は、素材の最も輝く瞬間 — 旬 — を見極め、その土地でしか味わえない一皿として供することにあります。
+          四季が織りなす七十二の小さな季節（七十二候）が、北は流氷の海から南の珊瑚礁まで、それぞれの地に固有の食文化を育んできました。
+        </p>
+        <p class="en">
+          The soul of Japanese cuisine lies in <em>shun</em> — the fleeting peak when an ingredient achieves its truest form, served where it is grown, caught, or fermented.
+          From the drift ice of the north to the coral seas of the south, seventy-two micro-seasons have shaped a culinary geography unlike any other.
+        </p>
+      </div>
+      <div class="principle">
+        <h3>Three principles<span class="en">— Editorial Compass —</span></h3>
+        <ol class="principle-list">
+          <li>
+            <span class="num">I.</span>
+            <div>
+              <div class="text-jp">その土地で、その季節に。</div>
+              <div class="text-en">Eat it where it's from, when it's at its best.</div>
+            </div>
+          </li>
+          <li>
+            <span class="num">II.</span>
+            <div>
+              <div class="text-jp">作り手の物語を辿る。</div>
+              <div class="text-en">Follow the hands that grow, catch, and prepare.</div>
+            </div>
+          </li>
+          <li>
+            <span class="num">III.</span>
+            <div>
+              <div class="text-jp">旅程は、季節が決める。</div>
+              <div class="text-en">Let the season — not the calendar — choose your itinerary.</div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="panel" id="panel" aria-hidden="true">
+  <button class="panel-close" id="panel-close" aria-label="Close">×</button>
+  <div class="panel-inner" id="panel-content"></div>
+</aside>
+
+<footer>
+  <div class="container">
+    <div class="footer-mark">旬</div>
+    <div class="footer-text">A culinary atlas of Japan, season by season.</div>
+    <div class="footer-text">日本の四季を、味わいの地図として。</div>
+    <div class="footer-meta">Prototype · 2026</div>
+    <div class="footer-meta" style="margin-top: 0.6rem; font-size: 0.7rem; opacity: 0.7;">
+      Map data: <a href="https://github.com/geolonia/japanese-prefectures" style="color: inherit;">Geolonia</a> · GFDL
+    </div>
+  </div>
+</footer>
+
+<script>
+const REGION_LABELS = {
+  hokkaido: { jp: '北海道', en: 'Hokkaido' },
+  tohoku:   { jp: '東北',   en: 'Tohoku' },
+  kanto:    { jp: '関東',   en: 'Kanto' },
+  chubu:    { jp: '中部',   en: 'Chubu' },
+  kansai:   { jp: '近畿',   en: 'Kansai' },
+  chugoku:  { jp: '中国',   en: 'Chugoku' },
+  shikoku:  { jp: '四国',   en: 'Shikoku' },
+  kyushu:   { jp: '九州・沖縄', en: 'Kyushu & Okinawa' }
+};
+
+const SEASON_LABELS = {
+  spring: { jp: '春', en: 'Spring' },
+  summer: { jp: '夏', en: 'Summer' },
+  autumn: { jp: '秋', en: 'Autumn' },
+  winter: { jp: '冬', en: 'Winter' }
+};
+
+const PREFECTURES = [
+  { id: 1, jp: '北海道', en: 'Hokkaido', region: 'hokkaido', row: 1, col: 12,
+    tagline: { jp: '海と大地、ふたつの恵みが交わる北の食卓。', en: 'Where the cold sea meets fertile soil — a northern table of clarity and bounty.' },
+    seasons: {
+      spring: { food: '行者にんにく・山菜', en: 'Wild greens & gyōja garlic' },
+      summer: { food: '雲丹・とうもろこし', en: 'Sea urchin & sweet corn', peak: true },
+      autumn: { food: '秋鮭・ホッケ', en: 'Autumn salmon & atka mackerel' },
+      winter: { food: 'タラバガニ・牡蠣', en: 'King crab & oysters' }
+    },
+    signature: [
+      { jp: '石狩鍋', en: 'Ishikari-nabe', desc: '秋鮭と季節野菜を味噌仕立てで煮込む、漁師町・石狩の郷土鍋。' },
+      { jp: 'ジンギスカン', en: 'Jingisukan', desc: '専用の鉄鍋で羊肉と野菜を焼く、北海道を象徴する一皿。' }
+    ]
+  },
+  { id: 2, jp: '青森', en: 'Aomori', region: 'tohoku', row: 3, col: 11,
+    tagline: { jp: 'ねぶたの熱気と、海峡の冷気が育てる味。', en: 'Where festival fire meets the cold strait — austere and intense.' },
+    seasons: {
+      spring: { food: '春ウド・タラの芽', en: 'Spring udo & tara sprouts' },
+      summer: { food: '陸奥湾ホタテ', en: 'Mutsu Bay scallops' },
+      autumn: { food: 'りんご・キノコ', en: 'Apples & wild mushrooms', peak: true },
+      winter: { food: '大間まぐろ', en: 'Ōma bluefin tuna' }
+    },
+    signature: [
+      { jp: '大間のマグロ', en: 'Ōma bluefin', desc: '津軽海峡の激流で鍛えられた、世界最高峰と称される本マグロ。' },
+      { jp: 'けの汁', en: 'Kenojiru', desc: '七種の山菜と根菜を細かく刻み、味噌で仕立てる小正月の精進汁。' }
+    ]
+  },
+  { id: 3, jp: '岩手', en: 'Iwate', region: 'tohoku', row: 4, col: 12,
+    tagline: { jp: '三陸の海と北上高地、力強い土地の滋味。', en: 'Sanriku sea and highland pasture — robust, mineral, true.' },
+    seasons: {
+      spring: { food: '三陸わかめ', en: 'Sanriku wakame', peak: true },
+      summer: { food: 'ウニ・ホヤ', en: 'Uni & sea pineapple' },
+      autumn: { food: '秋刀魚・松茸', en: 'Pacific saury & matsutake' },
+      winter: { food: '前沢牛・牡蠣', en: 'Maesawa wagyu & oysters' }
+    },
+    signature: [
+      { jp: 'わんこそば', en: 'Wanko-soba', desc: '小椀に注がれる蕎麦を次々に味わう、盛岡の食の遊戯。' },
+      { jp: '前沢牛', en: 'Maesawa wagyū', desc: '北上川の清流が育む、繊細な脂と深い旨みの黒毛和牛。' }
+    ]
+  },
+  { id: 4, jp: '宮城', en: 'Miyagi', region: 'tohoku', row: 5, col: 12,
+    tagline: { jp: '杜の都が育む、海の幸と米の文化。', en: 'The city of trees, where rice and the sea write the menu.' },
+    seasons: {
+      spring: { food: 'ホヤ・春牡蠣', en: 'Hoya & spring oysters' },
+      summer: { food: '気仙沼カツオ', en: 'Kesennuma bonito' },
+      autumn: { food: 'はらこ飯（秋鮭）', en: 'Harako-meshi (salmon roe rice)', peak: true },
+      winter: { food: '松島牡蠣・牛タン', en: 'Matsushima oysters & beef tongue' }
+    },
+    signature: [
+      { jp: 'はらこ飯', en: 'Harako-meshi', desc: '秋鮭の身といくらを、煮汁で炊いた飯にのせる亘理の郷土料理。' },
+      { jp: '牛タン焼き', en: 'Gyūtan', desc: '戦後の仙台で生まれ、今や全国区となった炭火焼の名物。' }
+    ]
+  },
+  { id: 5, jp: '秋田', en: 'Akita', region: 'tohoku', row: 4, col: 11,
+    tagline: { jp: '雪国の発酵と、米と魚が響き合う食卓。', en: 'A snow country of fermentation, rice, and a single sacred fish.' },
+    seasons: {
+      spring: { food: 'ハタハタの卵', en: 'Sandfish roe' },
+      summer: { food: 'じゅんさい', en: 'Junsai water shield' },
+      autumn: { food: 'きりたんぽ・新米', en: 'Kiritanpo & new rice' },
+      winter: { food: 'ハタハタ寿司・しょっつる', en: 'Sandfish sushi & shottsuru', peak: true }
+    },
+    signature: [
+      { jp: 'きりたんぽ鍋', en: 'Kiritanpo nabe', desc: 'すりつぶした新米の棒を比内地鶏の出汁で煮込む、秋から冬の御馳走。' },
+      { jp: 'しょっつる', en: 'Shottsuru', desc: 'ハタハタを発酵させた魚醤。鍋の出汁としての香りは唯一無二。' }
+    ]
+  },
+  { id: 6, jp: '山形', en: 'Yamagata', region: 'tohoku', row: 5, col: 11,
+    tagline: { jp: '果樹園と最上川、四季の味覚の宝庫。', en: 'Orchards and the Mogami River — a four-season pantry.' },
+    seasons: {
+      spring: { food: '山菜・天然ホヤ', en: 'Wild mountain greens' },
+      summer: { food: 'さくらんぼ・だだちゃ豆', en: 'Cherries & dadachamame edamame', peak: true },
+      autumn: { food: '芋煮', en: 'Imoni taro stew' },
+      winter: { food: '寒鱈汁', en: 'Cold-season cod soup' }
+    },
+    signature: [
+      { jp: '芋煮', en: 'Imoni', desc: '里芋・牛肉・こんにゃく・葱を醤油仕立てで。秋に河原で焚く県民の祭礼食。' },
+      { jp: '佐藤錦', en: 'Satō-Nishiki cherries', desc: '艶やかな赤と上品な甘み、初夏のわずか数週間だけの宝石。' }
+    ]
+  },
+  { id: 7, jp: '福島', en: 'Fukushima', region: 'tohoku', row: 6, col: 12,
+    tagline: { jp: '会津の山と浜通りの海、三つの風土の交響。', en: 'Three landscapes — mountain, basin, coast — on a single plate.' },
+    seasons: {
+      spring: { food: 'こしあぶら・行者菜', en: 'Spring mountain shoots' },
+      summer: { food: '川俣シャモ・桃', en: 'Kawamata shamo chicken & peaches', peak: true },
+      autumn: { food: '会津の茸・新そば', en: 'Aizu mushrooms & new soba' },
+      winter: { food: 'いかにんじん', en: 'Squid & carrot strands' }
+    },
+    signature: [
+      { jp: '喜多方ラーメン', en: 'Kitakata ramen', desc: '太い平打ち縮れ麺と醤油出汁、朝ラーの文化が息づく蔵の街。' },
+      { jp: 'いかにんじん', en: 'Ika-ninjin', desc: '人参とするめを醤油で漬け込む冬の保存食。松前漬けの源流とも。' }
+    ]
+  },
+  { id: 8, jp: '茨城', en: 'Ibaraki', region: 'kanto', row: 7, col: 12,
+    tagline: { jp: '大洗の海、筑波の畑、納豆の文化。', en: 'Pacific ports, plateau farms, and the home of nattō.' },
+    seasons: {
+      spring: { food: '常陸牛・春キャベツ', en: 'Hitachi wagyu & spring cabbage' },
+      summer: { food: '岩牡蠣', en: 'Rock oysters' },
+      autumn: { food: '常陸秋そば', en: 'Hitachi-aki soba' },
+      winter: { food: 'あんこう鍋', en: 'Anglerfish hotpot', peak: true }
+    },
+    signature: [
+      { jp: 'あんこう鍋', en: 'Ankō nabe', desc: '七つ道具すべてを用いる、冬の北茨城を代表する豪快な鍋。' },
+      { jp: '水戸納豆', en: 'Mito nattō', desc: '小粒で香り高く、ご飯のお供を超えた発酵の哲学。' }
+    ]
+  },
+  { id: 9, jp: '栃木', en: 'Tochigi', region: 'kanto', row: 7, col: 11,
+    tagline: { jp: '日光の水、那須の高原、苺の王国。', en: 'Mountain springs, alpine pasture, and the kingdom of strawberries.' },
+    seasons: {
+      spring: { food: 'とちおとめ（苺）', en: 'Tochiotome strawberries', peak: true },
+      summer: { food: '鮎・かんぴょう', en: 'Sweetfish & kanpyō' },
+      autumn: { food: '湯波・新そば', en: 'Yuba & new soba' },
+      winter: { food: 'しもつかれ', en: 'Shimotsukare' }
+    },
+    signature: [
+      { jp: '日光湯波', en: 'Nikkō yuba', desc: '門前町に伝わる豆乳の薄皮料理。精進から会席へと昇華した美。' },
+      { jp: '佐野ラーメン', en: 'Sano ramen', desc: '青竹打ちの手揉み麺と澄んだ醤油スープ、職人の街の日常食。' }
+    ]
+  },
+  { id: 10, jp: '群馬', en: 'Gunma', region: 'kanto', row: 7, col: 10,
+    tagline: { jp: '上州の風土が刻む、粉と肉と山の味。', en: 'Wheat country — flour, meat, and mountain air.' },
+    seasons: {
+      spring: { food: '春の山菜', en: 'Spring mountain greens' },
+      summer: { food: '嬬恋キャベツ', en: 'Tsumagoi cabbage', peak: true },
+      autumn: { food: '上州牛・舞茸', en: 'Jōshū wagyu & maitake' },
+      winter: { food: 'おっきりこみ', en: 'Okkirikomi noodle stew' }
+    },
+    signature: [
+      { jp: 'おっきりこみ', en: 'Okkirikomi', desc: '幅広の生麺と季節の野菜を味噌で煮込む、家庭の冬の支え。' },
+      { jp: '焼きまんじゅう', en: 'Yaki-manjū', desc: '蒸した素饅頭に味噌だれを塗って炭火で焦がす、上州の郷愁。' }
+    ]
+  },
+  { id: 11, jp: '埼玉', en: 'Saitama', region: 'kanto', row: 8, col: 11,
+    tagline: { jp: '武蔵野の畑と荒川、江戸を支えた台所。', en: 'The Musashino plain — granary and pantry of old Edo.' },
+    seasons: {
+      spring: { food: '小川和紙の山菜', en: 'Spring vegetables' },
+      summer: { food: '武蔵野うどん', en: 'Musashino udon' },
+      autumn: { food: '狭山茶・栗', en: 'Sayama tea & chestnuts' },
+      winter: { food: '深谷ねぎ', en: 'Fukaya negi', peak: true }
+    },
+    signature: [
+      { jp: '武蔵野うどん', en: 'Musashino udon', desc: '腰の強い太麺を肉汁つけ汁で。地粉文化の中核を担う一杯。' },
+      { jp: '深谷ねぎ', en: 'Fukaya negi', desc: '甘みと香りが極まる冬の白ねぎ。鍋で真価を発揮する。' }
+    ]
+  },
+  { id: 12, jp: '千葉', en: 'Chiba', region: 'kanto', row: 8, col: 12,
+    tagline: { jp: '房総の海と平野、江戸前の源流のひとつ。', en: 'Bōsō coast — birthplace of Edo-mae sushi traditions.' },
+    seasons: {
+      spring: { food: '房総ハマグリ', en: 'Bōsō clams' },
+      summer: { food: '銚子イワシ', en: 'Chōshi sardines', peak: true },
+      autumn: { food: '太刀魚・落花生', en: 'Hairtail & peanuts' },
+      winter: { food: '寒ぶり・房総地魚', en: 'Cold-season yellowtail' }
+    },
+    signature: [
+      { jp: 'なめろう', en: 'Namerō', desc: '青魚を味噌と薬味で叩く漁師料理。船上で生まれた即興の傑作。' },
+      { jp: '落花生', en: 'Peanuts', desc: '八街を中心に育つ国産らっかせい、煎り落花生は秋の味覚。' }
+    ]
+  },
+  { id: 13, jp: '東京', en: 'Tokyo', region: 'kanto', row: 9, col: 11,
+    tagline: { jp: '世界一の食都、江戸前の粋を継ぐ街。', en: 'The world\u2019s most concentrated food city — heir to Edo-mae craft.' },
+    seasons: {
+      spring: { food: '白魚・桜鯛', en: 'Shirauo & spring sea bream' },
+      summer: { food: '江戸前うなぎ', en: 'Edo-mae eel', peak: true },
+      autumn: { food: '東京湾の太刀魚', en: 'Tokyo Bay hairtail' },
+      winter: { food: '深川めし・どぜう鍋', en: 'Fukagawa rice & loach hotpot' }
+    },
+    signature: [
+      { jp: '江戸前寿司', en: 'Edo-mae sushi', desc: '東京湾の魚介と熟成の技。世界を変えた一握りの哲学。' },
+      { jp: '深川めし', en: 'Fukagawa-meshi', desc: 'あさりを葱と煮て飯にかける、漁師町・深川の早飯。' }
+    ]
+  },
+  { id: 14, jp: '神奈川', en: 'Kanagawa', region: 'kanto', row: 10, col: 11,
+    tagline: { jp: '相模湾の魚と、開港の街の混淆文化。', en: 'Sagami Bay fish and the cosmopolitan port.' },
+    seasons: {
+      spring: { food: '釜揚げしらす', en: 'Boiled whitebait', peak: true },
+      summer: { food: '三崎マグロ', en: 'Misaki tuna' },
+      autumn: { food: '鎌倉野菜', en: 'Kamakura vegetables' },
+      winter: { food: '寒ブリ・中華粥', en: 'Yellowtail & Chinatown congee' }
+    },
+    signature: [
+      { jp: '生しらす丼', en: 'Nama-shirasu don', desc: '湘南の春から夏、その日に揚がった生しらすを丼一杯に。' },
+      { jp: '横浜中華街', en: 'Yokohama Chinatown', desc: '幕末以来の華僑文化が息づく、日本最大の中華街の一皿一皿。' }
+    ]
+  },
+  { id: 15, jp: '新潟', en: 'Niigata', region: 'chubu', row: 6, col: 9,
+    tagline: { jp: '雪が育てる米と、日本海の冬の魚。', en: 'Snow-fed rice and the winter sea — a quiet, deep cuisine.' },
+    seasons: {
+      spring: { food: 'ホタルイカ・山菜', en: 'Firefly squid & wild greens' },
+      summer: { food: '枝豆・夏野菜', en: 'Edamame & summer vegetables' },
+      autumn: { food: '新米コシヒカリ・南蛮海老', en: 'New Koshihikari rice & sweet shrimp', peak: true },
+      winter: { food: 'のっぺ・寒ブリ', en: 'Noppe stew & cold yellowtail' }
+    },
+    signature: [
+      { jp: '魚沼産コシヒカリ', en: 'Uonuma Koshihikari', desc: '日本一の名声を誇る米。新米の季節は炊きたての香りだけで馳走。' },
+      { jp: 'へぎそば', en: 'Hegi soba', desc: '布海苔をつなぎに使った滑らかな蕎麦を、木の器に盛る織物の街の食。' }
+    ]
+  },
+  { id: 16, jp: '富山', en: 'Toyama', region: 'chubu', row: 7, col: 8,
+    tagline: { jp: '立山と富山湾、天然の生簀の恵み。', en: 'The "natural fish tank" of Toyama Bay, framed by alpine peaks.' },
+    seasons: {
+      spring: { food: 'ホタルイカ', en: 'Firefly squid', peak: true },
+      summer: { food: '白えび', en: 'White shrimp' },
+      autumn: { food: 'バイ貝・新米', en: 'Bai whelks & new rice' },
+      winter: { food: '寒ブリ（氷見）', en: 'Himi cold yellowtail' }
+    },
+    signature: [
+      { jp: 'ホタルイカの沖漬け', en: 'Firefly squid shōyu-zuke', desc: '富山湾の春の使者。醤油漬けにすると旨みが凝縮する。' },
+      { jp: '氷見の寒ブリ', en: 'Himi kanburi', desc: '日本海を回遊し脂をのせた、冬の王者と呼ばれる天然鰤。' }
+    ]
+  },
+  { id: 17, jp: '石川', en: 'Ishikawa', region: 'chubu', row: 7, col: 7,
+    tagline: { jp: '加賀百万石が磨いた、雅と職人の食。', en: 'The refined cuisine of the old Kaga domain — lacquer, gold, and sea.' },
+    seasons: {
+      spring: { food: '香箱蟹（〜春先）', en: 'Kōbako crab (until spring)' },
+      summer: { food: '能登の岩牡蠣', en: 'Noto rock oysters' },
+      autumn: { food: 'のどぐろ', en: 'Blackthroat seaperch' },
+      winter: { food: '加能ガニ・甘海老', en: 'Kanō crab & sweet shrimp', peak: true }
+    },
+    signature: [
+      { jp: '治部煮', en: 'Jibu-ni', desc: '鴨肉に小麦粉をまぶし、麸や野菜とともに煮含める加賀料理の華。' },
+      { jp: '加能ガニ', en: 'Kanō-gani', desc: '青いタグが付けられた石川産の雄ズワイガニ、冬の格別。' }
+    ]
+  },
+  { id: 18, jp: '福井', en: 'Fukui', region: 'chubu', row: 8, col: 7,
+    tagline: { jp: '禅と海の国、越前の冬を待つ。', en: 'A coast of Zen temples and one supreme winter crab.' },
+    seasons: {
+      spring: { food: '越前うに', en: 'Echizen sea urchin' },
+      summer: { food: 'へしこ・若狭ぐじ', en: 'Heshiko & wakasa tilefish' },
+      autumn: { food: '越前蕎麦', en: 'Echizen oroshi soba' },
+      winter: { food: '越前ガニ', en: 'Echizen snow crab', peak: true }
+    },
+    signature: [
+      { jp: '越前ガニ', en: 'Echizen-gani', desc: '皇室献上の唯一のカニ。黄色いタグが品格を物語る。' },
+      { jp: 'おろし蕎麦', en: 'Oroshi soba', desc: '辛味大根のおろしを蕎麦に絡める、福井の毅然とした一杯。' }
+    ]
+  },
+  { id: 19, jp: '山梨', en: 'Yamanashi', region: 'chubu', row: 9, col: 10,
+    tagline: { jp: '富士の伏流水と扇状地、果実と粉の里。', en: 'Spring water at Fuji\u2019s foot — fruit, vines, and udon.' },
+    seasons: {
+      spring: { food: '甲州ワイン新酒', en: 'Kōshū wine' },
+      summer: { food: '桃・ぶどう', en: 'Peaches & grapes', peak: true },
+      autumn: { food: 'ほうとう前夜', en: 'Autumn hōtō prologue' },
+      winter: { food: 'ほうとう', en: 'Hōtō noodle stew' }
+    },
+    signature: [
+      { jp: 'ほうとう', en: 'Hōtō', desc: '幅広の手打ち麺とかぼちゃを味噌で煮込む、武田信玄ゆかりの郷土食。' },
+      { jp: '甲州ぶどう', en: 'Kōshū grapes', desc: '日本固有種から醸す繊細な白ワイン、勝沼の地で千年。' }
+    ]
+  },
+  { id: 20, jp: '長野', en: 'Nagano', region: 'chubu', row: 8, col: 9,
+    tagline: { jp: '高地の蕎麦、味噌、そして信州の山の食。', en: 'High-altitude soba, miso, and the cuisine of the Alps.' },
+    seasons: {
+      spring: { food: '山菜・行者にんにく', en: 'Mountain greens' },
+      summer: { food: '高原野菜・川魚', en: 'Highland vegetables & river fish' },
+      autumn: { food: '新そば・りんご', en: 'New soba & apples', peak: true },
+      winter: { food: 'おやき・野沢菜', en: 'Oyaki & nozawana pickles' }
+    },
+    signature: [
+      { jp: '信州そば', en: 'Shinshū soba', desc: '冷涼な気候と清流が育む、香り高い蕎麦。新そばの秋は格別。' },
+      { jp: 'おやき', en: 'Oyaki', desc: '小麦と蕎麦の生地で野沢菜や茄子を包んで焼く、山里の保存食。' }
+    ]
+  },
+  { id: 21, jp: '岐阜', en: 'Gifu', region: 'chubu', row: 8, col: 8,
+    tagline: { jp: '飛騨の山と長良川、清流と山岳の味。', en: 'Hida mountains and the Nagara River — clear-water cuisine.' },
+    seasons: {
+      spring: { food: '朴葉味噌', en: 'Hōba miso' },
+      summer: { food: '長良川の鮎', en: 'Nagara River sweetfish', peak: true },
+      autumn: { food: '飛騨牛・栗きんとん', en: 'Hida wagyu & chestnut sweets' },
+      winter: { food: '飛騨牛朴葉焼', en: 'Hida beef on hōba leaf' }
+    },
+    signature: [
+      { jp: '飛騨牛', en: 'Hida-gyū', desc: '高山の冷涼な気候が育む、繊細なサシと甘い脂の和牛。' },
+      { jp: '鵜飼の鮎', en: 'Ukai ayu', desc: '長良川で千三百年続く鵜飼漁。塩焼きで川魚の真価を知る。' }
+    ]
+  },
+  { id: 22, jp: '静岡', en: 'Shizuoka', region: 'chubu', row: 10, col: 10,
+    tagline: { jp: '駿河湾と茶畑、海と山の境で生まれる味。', en: 'Suruga Bay and tea hills — sea and mountain in one bite.' },
+    seasons: {
+      spring: { food: '桜えび・新茶', en: 'Sakura shrimp & first-flush tea', peak: true },
+      summer: { food: 'カツオ・スイカ', en: 'Bonito & watermelon' },
+      autumn: { food: 'わさび漬け', en: 'Wasabi-zuke' },
+      winter: { food: '駿河湾の深海魚', en: 'Suruga Bay deep-sea fish' }
+    },
+    signature: [
+      { jp: '桜えびのかき揚げ', en: 'Sakura shrimp kakiage', desc: '駿河湾でしか獲れない透き通る桜色の海老を、揚げて香りを立てる。' },
+      { jp: '本山葵', en: 'Hon-wasabi', desc: '伊豆と安倍川流域の清流で育つ本物の山葵、香りで魚の旨みを引き立てる。' }
+    ]
+  },
+  { id: 23, jp: '愛知', en: 'Aichi', region: 'chubu', row: 9, col: 8,
+    tagline: { jp: '味噌・醤・出汁、独自を貫く東海の食文化。', en: 'A culture of miso, tamari and bold flavour all its own.' },
+    seasons: {
+      spring: { food: 'アサリ・しらす', en: 'Clams & whitebait' },
+      summer: { food: 'ひつまぶし', en: 'Hitsumabushi eel rice', peak: true },
+      autumn: { food: '味噌煮込みうどん', en: 'Miso-nikomi udon' },
+      winter: { food: '味噌煮込み・ふぐ', en: 'Miso stew & fugu' }
+    },
+    signature: [
+      { jp: 'ひつまぶし', en: 'Hitsumabushi', desc: 'ご飯の上の鰻を三度楽しむ、名古屋発祥の食べ方の発明。' },
+      { jp: '味噌煮込みうどん', en: 'Miso-nikomi udon', desc: '豆味噌の濃厚な出汁で硬めの麺を煮込む、土鍋の冬の主役。' }
+    ]
+  },
+  { id: 24, jp: '三重', en: 'Mie', region: 'kansai', row: 10, col: 8,
+    tagline: { jp: '伊勢神宮の御膳、海女と海女文化の海。', en: 'The sacred kitchen of Ise — pearl divers and pristine seas.' },
+    seasons: {
+      spring: { food: '伊勢えび解禁前', en: 'Pre-season Ise lobster' },
+      summer: { food: '的矢牡蠣・伊勢海老', en: 'Matoya oysters & Ise lobster' },
+      autumn: { food: '松阪牛・新海苔', en: 'Matsusaka wagyu & nori' },
+      winter: { food: '伊勢えび・牡蠣', en: 'Ise lobster & oysters', peak: true }
+    },
+    signature: [
+      { jp: '松阪牛', en: 'Matsusaka-gyū', desc: '芸術品と称される脂の融点の低さ、世界最高峰の和牛のひとつ。' },
+      { jp: '伊勢うどん', en: 'Ise udon', desc: '極太の柔らか麺に黒い溜まり醤油のたれ。伊勢参拝者の腹を満たした素朴。' }
+    ]
+  },
+  { id: 25, jp: '滋賀', en: 'Shiga', region: 'kansai', row: 9, col: 7,
+    tagline: { jp: '琵琶湖が育む、淡水と発酵の文化。', en: 'Lake Biwa — freshwater fish and ancient fermentation.' },
+    seasons: {
+      spring: { food: '鮒寿司', en: 'Funa-zushi' },
+      summer: { food: 'びわ湖アユ', en: 'Biwa-ko ayu' },
+      autumn: { food: '近江牛', en: 'Ōmi wagyu', peak: true },
+      winter: { food: '鴨鍋・赤こんにゃく', en: 'Duck hotpot & red konnyaku' }
+    },
+    signature: [
+      { jp: '鮒寿司', en: 'Funa-zushi', desc: '日本最古の寿司の原型。乳酸発酵が生む芳醇な香りと深い旨み。' },
+      { jp: '近江牛', en: 'Ōmi-gyū', desc: '日本三大和牛のひとつ。きめ細かい霜降りと柔らかな旨み。' }
+    ]
+  },
+  { id: 26, jp: '京都', en: 'Kyoto', region: 'kansai', row: 9, col: 6,
+    tagline: { jp: '千年の都、季節を一椀に閉じ込める懐石。', en: 'A thousand years of cuisine — kaiseki, the season distilled.' },
+    seasons: {
+      spring: { food: '筍・若狭ぐじ', en: 'Bamboo shoots & wakasa tilefish', peak: true },
+      summer: { food: '鱧（はも）', en: 'Hamo pike conger' },
+      autumn: { food: '松茸・栗', en: 'Matsutake & chestnuts' },
+      winter: { food: '蕪蒸し・聖護院かぶ', en: 'Kabura-mushi & Shōgōin turnip' }
+    },
+    signature: [
+      { jp: '京懐石', en: 'Kyō-kaiseki', desc: '一汁三菜から始まる、季節と器と空間を統合する日本料理の頂。' },
+      { jp: '湯豆腐', en: 'Yu-dōfu', desc: '南禅寺界隈で発展した、白い湯のなかの豆腐の美しさ。' }
+    ]
+  },
+  { id: 27, jp: '大阪', en: 'Osaka', region: 'kansai', row: 10, col: 6,
+    tagline: { jp: '天下の台所、出汁と粉もんの都。', en: 'Japan\u2019s kitchen — dashi, flour, and unrestrained joy.' },
+    seasons: {
+      spring: { food: 'はまぐり・若竹煮', en: 'Clams & bamboo' },
+      summer: { food: '鱧・たこ焼き', en: 'Hamo & takoyaki' },
+      autumn: { food: 'お好み焼き', en: 'Okonomiyaki' },
+      winter: { food: 'てっちり・ふぐ', en: 'Fugu hotpot', peak: true }
+    },
+    signature: [
+      { jp: 'たこ焼き', en: 'Takoyaki', desc: '粉と出汁とタコ、大阪のソウルフード。屋台と路地の味。' },
+      { jp: 'てっちり', en: 'Tetchiri', desc: 'ふぐの身と野菜を清湯で煮る、ふぐ食文化の頂点。' }
+    ]
+  },
+  { id: 28, jp: '兵庫', en: 'Hyōgo', region: 'kansai', row: 10, col: 5,
+    tagline: { jp: '神戸牛から松葉ガニまで、海山の宝庫。', en: 'From Kobe wagyu to snow crab — sea and mountain in equal measure.' },
+    seasons: {
+      spring: { food: 'いかなごの釘煮', en: 'Ikanago kugini' },
+      summer: { food: '明石蛸', en: 'Akashi octopus', peak: true },
+      autumn: { food: '神戸牛', en: 'Kobe beef' },
+      winter: { food: '松葉ガニ・牡蠣', en: 'Matsuba crab & oysters' }
+    },
+    signature: [
+      { jp: '神戸ビーフ', en: 'Kobe beef', desc: '但馬牛から選び抜かれた、世界に轟く至高の和牛。' },
+      { jp: '明石焼', en: 'Akashi-yaki', desc: '出汁につけて食べる玉子焼。明石蛸の食感と卵の優しさ。' }
+    ]
+  },
+  { id: 29, jp: '奈良', en: 'Nara', region: 'kansai', row: 10, col: 7,
+    tagline: { jp: '日本の食文化の原点、大和の地。', en: 'The cradle of Japanese cuisine — Yamato roots.' },
+    seasons: {
+      spring: { food: '三輪そうめん', en: 'Miwa sōmen' },
+      summer: { food: '大和野菜', en: 'Yamato heritage vegetables' },
+      autumn: { food: '柿・新茶', en: 'Persimmons', peak: true },
+      winter: { food: '飛鳥鍋', en: 'Asuka-nabe milk hotpot' }
+    },
+    signature: [
+      { jp: '柿の葉寿司', en: 'Kakinoha-zushi', desc: '鯖や鮭の押し寿司を柿の葉で包む、山深い土地の保存の知恵。' },
+      { jp: '三輪そうめん', en: 'Miwa sōmen', desc: '日本の素麺発祥の地、極細の手延べ麺は冬に熟成して旨みを増す。' }
+    ]
+  },
+  { id: 30, jp: '和歌山', en: 'Wakayama', region: 'kansai', row: 11, col: 6,
+    tagline: { jp: '南紀の海と熊野の森、果実と魚の南国。', en: 'Kii Peninsula — fruit, fish, and pilgrim trails.' },
+    seasons: {
+      spring: { food: '春の桜鯛', en: 'Spring sea bream' },
+      summer: { food: '南高梅・鮎', en: 'Nankō plums & ayu' },
+      autumn: { food: '紀州梅干し・サンマ', en: 'Kishū umeboshi' },
+      winter: { food: 'クエ鍋・鯨', en: 'Kue hotpot & whale', peak: true }
+    },
+    signature: [
+      { jp: 'クエ鍋', en: 'Kue nabe', desc: '幻の高級魚クエを白菜と共に。冬の南紀でしか味わえない奥行き。' },
+      { jp: '梅干し', en: 'Umeboshi', desc: '紀州南高梅の塩漬け、千年続く保存食の到達点。' }
+    ]
+  },
+  { id: 31, jp: '鳥取', en: 'Tottori', region: 'chugoku', row: 9, col: 4,
+    tagline: { jp: '砂丘と山陰の海、素朴で力強い味わい。', en: 'Dunes and the Sea of Japan — earnest, oceanic flavour.' },
+    seasons: {
+      spring: { food: '春いか・らっきょう', en: 'Spring squid & rakkyō' },
+      summer: { food: 'モサエビ・スイカ', en: 'Mosa shrimp & watermelon' },
+      autumn: { food: '二十世紀梨・松茸', en: 'Nijusseiki pears & matsutake' },
+      winter: { food: '松葉ガニ', en: 'Matsuba snow crab', peak: true }
+    },
+    signature: [
+      { jp: '松葉ガニ', en: 'Matsuba-gani', desc: '山陰沖で水揚げされる雄のズワイガニ。冬の日本海の白く咲く花。' },
+      { jp: '二十世紀梨', en: 'Nijusseiki nashi', desc: '黄緑の果皮、瑞々しい食感と上品な甘み。鳥取が誇る秋の果実。' }
+    ]
+  },
+  { id: 32, jp: '島根', en: 'Shimane', region: 'chugoku', row: 9, col: 3,
+    tagline: { jp: '出雲神話の地、宍道湖と日本海の恵み。', en: 'Land of myths — Lake Shinji and the Japan Sea.' },
+    seasons: {
+      spring: { food: '宍道湖シジミ', en: 'Shinji-ko shijimi clams', peak: true },
+      summer: { food: 'のどぐろ', en: 'Blackthroat seaperch' },
+      autumn: { food: '出雲そば・松茸', en: 'Izumo soba & matsutake' },
+      winter: { food: '松葉ガニ・寒ブリ', en: 'Matsuba crab & yellowtail' }
+    },
+    signature: [
+      { jp: '出雲そば', en: 'Izumo soba', desc: '殻ごと挽いた黒い蕎麦を三段の朱塗り器で食す、出雲大社の門前食。' },
+      { jp: 'のどぐろ', en: 'Nodoguro', desc: '白身の大トロと称される、脂の上品さで知られる高級魚。' }
+    ]
+  },
+  { id: 33, jp: '岡山', en: 'Okayama', region: 'chugoku', row: 10, col: 4,
+    tagline: { jp: '瀬戸内の温和な気候、果実王国の名にふさわしく。', en: 'The mild Inland Sea — fruit kingdom and temperate seas.' },
+    seasons: {
+      spring: { food: 'ままかり・春鯛', en: 'Mamakari & spring sea bream' },
+      summer: { food: '白桃・マスカット', en: 'White peaches & muscat grapes', peak: true },
+      autumn: { food: 'ままかり寿司', en: 'Mamakari sushi' },
+      winter: { food: '日生牡蠣', en: 'Hinase oysters' }
+    },
+    signature: [
+      { jp: '岡山白桃', en: 'Okayama hakutō', desc: '紙袋で大切に育てられる白い果肉の桃、夏の艶やかな最高峰。' },
+      { jp: 'ばら寿司', en: 'Bara-zushi', desc: '禁令の中で生まれた、見た目以上に豪華な海と山の宝の散らし。' }
+    ]
+  },
+  { id: 34, jp: '広島', en: 'Hiroshima', region: 'chugoku', row: 10, col: 3,
+    tagline: { jp: '瀬戸内の牡蠣と、お好み焼きの粉もん文化。', en: 'Inland-sea oysters and the city\u2019s beloved okonomiyaki.' },
+    seasons: {
+      spring: { food: '春鯛（鞆の浦）', en: 'Tomonoura sea bream' },
+      summer: { food: 'お好み焼き・穴子', en: 'Okonomiyaki & conger eel' },
+      autumn: { food: '安芸の松茸', en: 'Aki matsutake' },
+      winter: { food: '広島牡蠣', en: 'Hiroshima oysters', peak: true }
+    },
+    signature: [
+      { jp: '広島お好み焼き', en: 'Hiroshima okonomiyaki', desc: '麺と層を重ねる広島流。屋台文化が育てた庶民の至高。' },
+      { jp: '広島牡蠣', en: 'Hiroshima kaki', desc: '日本一の生産量を誇る瀬戸内の牡蠣。蒸し、焼き、生、すべてに価値。' }
+    ]
+  },
+  { id: 35, jp: '山口', en: 'Yamaguchi', region: 'chugoku', row: 10, col: 2,
+    tagline: { jp: '本州の西端、ふぐと瓦そばの土地。', en: 'The western tip of Honshū — the home of fugu.' },
+    seasons: {
+      spring: { food: '春ふぐ・うに', en: 'Spring fugu & uni' },
+      summer: { food: '瓦そば', en: 'Kawara soba' },
+      autumn: { food: '萩の鯨', en: 'Hagi whale' },
+      winter: { food: '下関ふぐ', en: 'Shimonoseki fugu', peak: true }
+    },
+    signature: [
+      { jp: 'ふく刺し', en: 'Fuku-sashi', desc: '下関に伝わるとらふぐの薄造り、皿の絵柄が透けるほどの技。' },
+      { jp: '瓦そば', en: 'Kawara soba', desc: '熱した瓦の上で焼く茶蕎麦と牛肉、下関発の遊び心ある一皿。' }
+    ]
+  },
+  { id: 36, jp: '徳島', en: 'Tokushima', region: 'shikoku', row: 11, col: 5,
+    tagline: { jp: '鳴門の渦潮と、阿波の発酵文化。', en: 'Naruto whirlpools and the fermented richness of Awa.' },
+    seasons: {
+      spring: { food: '鳴門わかめ', en: 'Naruto wakame', peak: true },
+      summer: { food: '鱧・阿波尾鶏', en: 'Hamo & Awa-odori chicken' },
+      autumn: { food: 'すだち', en: 'Sudachi citrus' },
+      winter: { food: '半田そうめん', en: 'Handa sōmen' }
+    },
+    signature: [
+      { jp: '鳴門鯛', en: 'Naruto-dai', desc: '激流に揉まれて身が締まった天然鯛、桜の頃が最も美しい。' },
+      { jp: 'すだち', en: 'Sudachi', desc: '徳島が誇る香酸柑橘、秋刀魚や松茸の脇に置かれる小さな主役。' }
+    ]
+  },
+  { id: 37, jp: '香川', en: 'Kagawa', region: 'shikoku', row: 11, col: 4,
+    tagline: { jp: 'うどん県、瀬戸内に浮かぶ粉もん天国。', en: 'Udon prefecture — wheat country on the Inland Sea.' },
+    seasons: {
+      spring: { food: '春の生うどん', en: 'Spring fresh udon' },
+      summer: { food: '冷やしぶっかけ', en: 'Chilled bukkake udon', peak: true },
+      autumn: { food: 'ハマチ・オリーブ', en: 'Hamachi & olives' },
+      winter: { food: 'しっぽくうどん', en: 'Shippoku udon' }
+    },
+    signature: [
+      { jp: '讃岐うどん', en: 'Sanuki udon', desc: '弾力ある太麺と煮干し出汁、香川の朝の光景そのもの。' },
+      { jp: 'オリーブハマチ', en: 'Olive hamachi', desc: '小豆島のオリーブ葉を飼料に育つ、香り高い養殖ぶり。' }
+    ]
+  },
+  { id: 38, jp: '愛媛', en: 'Ehime', region: 'shikoku', row: 11, col: 3,
+    tagline: { jp: '瀬戸内の魚と、果実の島。', en: 'Citrus islands and the deep waters of Uwa Sea.' },
+    seasons: {
+      spring: { food: '鯛めし', en: 'Tai-meshi' },
+      summer: { food: 'じゃこ天', en: 'Jakoten fishcake' },
+      autumn: { food: 'みかん前夜', en: 'Pre-mikan harvest' },
+      winter: { food: 'みかん・媛まどんな', en: 'Mikan & Hime-Madonna', peak: true }
+    },
+    signature: [
+      { jp: '宇和島鯛めし', en: 'Uwajima tai-meshi', desc: '生の鯛を卵醤油で和えてご飯にのせる、漁師伝来の朝食。' },
+      { jp: '愛媛みかん', en: 'Ehime mikan', desc: '段々畑で陽を浴びる柑橘の数々、冬の日常を彩る黄金。' }
+    ]
+  },
+  { id: 39, jp: '高知', en: 'Kōchi', region: 'shikoku', row: 12, col: 4,
+    tagline: { jp: '土佐の海、藁焼き鰹と豪快なる皿鉢。', en: 'Tosa coast — straw-seared bonito and the great sawachi platter.' },
+    seasons: {
+      spring: { food: '初鰹のたたき', en: 'First bonito tataki', peak: true },
+      summer: { food: '川エビ・うなぎ', en: 'River shrimp & eel' },
+      autumn: { food: '戻り鰹', en: 'Returning bonito' },
+      winter: { food: '皿鉢料理', en: 'Sawachi banquet' }
+    },
+    signature: [
+      { jp: 'カツオの藁焼きたたき', en: 'Wara-yaki tataki', desc: '藁の炎で表面だけ焦がし、塩で食す豪快さ。土佐人の気質そのもの。' },
+      { jp: '皿鉢料理', en: 'Sawachi-ryōri', desc: '大皿に山海の幸を盛り合わせる、宴会文化の象徴。' }
+    ]
+  },
+  { id: 40, jp: '福岡', en: 'Fukuoka', region: 'kyushu', row: 11, col: 2,
+    tagline: { jp: '玄界灘と博多、屋台と発酵の街。', en: 'Hakata stalls, Genkai sea, and a city built on broth.' },
+    seasons: {
+      spring: { food: '春鯛・あさり', en: 'Spring sea bream & clams' },
+      summer: { food: 'ごまさば・博多うどん', en: 'Goma-saba & Hakata udon' },
+      autumn: { food: '博多ラーメン', en: 'Hakata ramen' },
+      winter: { food: 'もつ鍋・ふぐ・あまおう', en: 'Motsunabe, fugu & strawberries', peak: true }
+    },
+    signature: [
+      { jp: 'もつ鍋', en: 'Motsu-nabe', desc: '牛もつとニラを醤油や味噌で煮込む、博多の冬を温める鍋。' },
+      { jp: '博多ラーメン', en: 'Hakata ramen', desc: '豚骨白濁スープと細麺、屋台が育てた早飯の到達点。' }
+    ]
+  },
+  { id: 41, jp: '佐賀', en: 'Saga', region: 'kyushu', row: 11, col: 1,
+    tagline: { jp: '有明の海と、佐賀牛・呼子の烏賊。', en: 'Ariake Sea, prized wagyu, and the squid of Yobuko.' },
+    seasons: {
+      spring: { food: '竹崎カキ（〜春先）', en: 'Takesaki oysters (until spring)' },
+      summer: { food: '呼子のイカ', en: 'Yobuko squid', peak: true },
+      autumn: { food: '佐賀牛・新米', en: 'Saga wagyu & new rice' },
+      winter: { food: '竹崎カキ', en: 'Takesaki oysters' }
+    },
+    signature: [
+      { jp: '呼子のイカ活造り', en: 'Yobuko ika ikizukuri', desc: '透き通る身が動くままに供される、漁港でしか味わえない一刻。' },
+      { jp: '佐賀牛', en: 'Saga-gyū', desc: '厳しい基準を満たした極上の黒毛和牛、深い旨みと繊細なサシ。' }
+    ]
+  },
+  { id: 42, jp: '長崎', en: 'Nagasaki', region: 'kyushu', row: 12, col: 1,
+    tagline: { jp: '出島の混淆、ちゃんぽんとカステラの港。', en: 'A port of fusion — chanpon and castella from open shores.' },
+    seasons: {
+      spring: { food: '春鯛・桜鯛', en: 'Spring sea bream' },
+      summer: { food: 'ちゃんぽん・五島うどん', en: 'Chanpon & Gotō udon' },
+      autumn: { food: '長崎和牛', en: 'Nagasaki wagyu' },
+      winter: { food: '寒ブリ・カステラ', en: 'Yellowtail & castella', peak: true }
+    },
+    signature: [
+      { jp: 'ちゃんぽん', en: 'Chanpon', desc: '海と山の具を炒めて煮込んだ、明治の長崎で生まれた一杯の融合。' },
+      { jp: 'カステラ', en: 'Castella', desc: 'ポルトガル渡来の卵蜜の菓子、長崎の風土で四百年熟成された洋菓子。' }
+    ]
+  },
+  { id: 43, jp: '熊本', en: 'Kumamoto', region: 'kyushu', row: 12, col: 2,
+    tagline: { jp: '阿蘇の水と火の国、馬と豊穣の食。', en: 'Land of fire and pure water — horse, rice, and lotus root.' },
+    seasons: {
+      spring: { food: '辛子蓮根', en: 'Karashi-renkon' },
+      summer: { food: 'スイカ・トマト', en: 'Watermelon & tomatoes' },
+      autumn: { food: '太秋柿', en: 'Taishū persimmons', peak: true },
+      winter: { food: '馬刺し・だご汁', en: 'Basashi & dago-jiru' }
+    },
+    signature: [
+      { jp: '馬刺し', en: 'Basashi', desc: '熊本が育む高品質の馬肉、繊細な脂と鉄分の旨み。' },
+      { jp: '辛子蓮根', en: 'Karashi-renkon', desc: '蓮根の穴に練り辛子味噌を詰めて揚げる、肥後細川家の薬膳由来。' }
+    ]
+  },
+  { id: 44, jp: '大分', en: 'Ōita', region: 'kyushu', row: 12, col: 3,
+    tagline: { jp: '別府の温泉と関アジ・関サバ、豊穣の半島。', en: 'Hot springs and the famed seki-aji & seki-saba.' },
+    seasons: {
+      spring: { food: '関アジ・関サバ', en: 'Seki-aji & Seki-saba', peak: true },
+      summer: { food: '城下カレイ', en: 'Jōka karei flounder' },
+      autumn: { food: 'カボス・とり天', en: 'Kabosu & tori-ten' },
+      winter: { food: 'ふぐ・とらふぐ', en: 'Fugu' }
+    },
+    signature: [
+      { jp: '関アジ・関サバ', en: 'Seki-aji & Seki-saba', desc: '豊予海峡の激流で身の締まった鯵と鯖、ブランド魚の頂点。' },
+      { jp: 'とり天', en: 'Tori-ten', desc: '鶏肉に下味を付けて天ぷらにする、大分発祥の家庭の味。' }
+    ]
+  },
+  { id: 45, jp: '宮崎', en: 'Miyazaki', region: 'kyushu', row: 13, col: 3,
+    tagline: { jp: '日向灘と高千穂の山、南国の力強い味。', en: 'Sun-soaked Hyūga coast and the highlands of myth.' },
+    seasons: {
+      spring: { food: 'マンゴー前夜', en: 'Pre-mango harvest' },
+      summer: { food: '完熟マンゴー・冷汁', en: 'Mango & hiyajiru', peak: true },
+      autumn: { food: 'チキン南蛮・新米', en: 'Chicken nanban & new rice' },
+      winter: { food: '地鶏炭火焼', en: 'Charcoal-grilled jidori' }
+    },
+    signature: [
+      { jp: '宮崎牛・宮崎マンゴー', en: 'Miyazaki wagyū & mango', desc: '内閣総理大臣賞を制した黒毛和牛と、太陽のたまごの異名を持つマンゴー。' },
+      { jp: '冷汁', en: 'Hiyajiru', desc: '焼いた鯵をすり身にして冷たい味噌汁にし、麦飯にかける夏の救済。' }
+    ]
+  },
+  { id: 46, jp: '鹿児島', en: 'Kagoshima', region: 'kyushu', row: 13, col: 2,
+    tagline: { jp: '桜島と南九州、黒の食文化（豚・酢・糖）。', en: 'Sakurajima country — black pork, black vinegar, brown sugar.' },
+    seasons: {
+      spring: { food: '黒豚・新茶', en: 'Kurobuta pork & first-flush tea' },
+      summer: { food: 'きびなご・冷麺', en: 'Kibinago & reimen' },
+      autumn: { food: 'さつまいも・さつま揚げ', en: 'Satsuma sweet potatoes', peak: true },
+      winter: { food: '黒豚しゃぶしゃぶ', en: 'Kurobuta shabu-shabu' }
+    },
+    signature: [
+      { jp: '鹿児島黒豚', en: 'Kagoshima kurobuta', desc: 'バークシャー種を島育ち。きめ細かな肉質と甘い脂が黒の所以。' },
+      { jp: 'きびなご', en: 'Kibinago', desc: '銀色に輝く小魚を菊花のように盛る、酢味噌で食す薩摩の春。' }
+    ]
+  },
+  { id: 47, jp: '沖縄', en: 'Okinawa', region: 'kyushu', row: 14, col: 1,
+    tagline: { jp: '琉球王国の混淆、亜熱帯の長寿食。', en: 'A subtropical archipelago — Ryūkyū court cuisine and longevity food.' },
+    seasons: {
+      spring: { food: '海ぶどう・島豆腐', en: 'Sea grapes & shima-tōfu' },
+      summer: { food: 'ゴーヤチャンプルー', en: 'Goya champurū', peak: true },
+      autumn: { food: 'アグー豚・島野菜', en: 'Agu pork & island vegetables' },
+      winter: { food: 'ソーキそば・中身汁', en: 'Sōki soba & nakami-jiru' }
+    },
+    signature: [
+      { jp: '沖縄そば', en: 'Okinawa soba', desc: '小麦の太麺、豚出汁と鰹の合わせ。三枚肉やソーキを乗せて。' },
+      { jp: 'ラフテー', en: 'Rafutē', desc: '皮付き三枚肉を泡盛と黒糖で柔らかく煮込む、琉球宮廷料理の傑作。' }
+    ]
+  }
+];
+
+const CURRENT_SEASON = 'spring';
+const FEATURED_NOW = [22, 16, 9];
+
+async function renderMap() {
+  const wrap = document.getElementById('map-wrap');
+  const res = await fetch('japan.svg');
+  const svgText = await res.text();
+  wrap.innerHTML = svgText;
+  wrap.querySelectorAll('.prefecture').forEach(el => {
+    const code = Number(el.dataset.code);
+    const p = PREFECTURES.find(x => x.id === code);
+    if (!p) return;
+    el.dataset.region = p.region;
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', () => openPanel(p.id));
+  });
+}
+
+function renderFeatured() {
+  const strip = document.getElementById('featured-strip');
+  strip.innerHTML = '';
+  FEATURED_NOW.forEach(id => {
+    const p = PREFECTURES.find(x => x.id === id);
+    if (!p) return;
+    const card = document.createElement('div');
+    card.className = 'featured-card';
+    const dish = p.seasons[CURRENT_SEASON];
+    card.innerHTML = `
+      <div class="label">— ${REGION_LABELS[p.region].en} —</div>
+      <div class="name-jp">${p.jp}</div>
+      <div class="name-en">${p.en}</div>
+      <div class="dish">${dish.food}<span class="en">${dish.en}</span></div>
+    `;
+    card.addEventListener('click', () => openPanel(id));
+    strip.appendChild(card);
+  });
+}
+
+let currentRegion = 'all';
+let currentSeasonFilter = 'all';
+
+function applyFilters() {
+  const els = document.querySelectorAll('.geolonia-svg-map .prefecture');
+  els.forEach(el => {
+    const p = PREFECTURES.find(x => x.id === Number(el.dataset.code));
+    if (!p) return;
+    let show = true;
+    if (currentRegion !== 'all' && p.region !== currentRegion) show = false;
+    el.classList.toggle('dimmed', !show);
+
+    el.classList.remove('in-season');
+    if (currentSeasonFilter !== 'all' && show) {
+      if (p.seasons[currentSeasonFilter] && p.seasons[currentSeasonFilter].peak) {
+        el.classList.add('in-season');
+      }
+    }
+  });
+}
+
+function openPanel(id) {
+  const p = PREFECTURES.find(x => x.id === id);
+  if (!p) return;
+  const content = document.getElementById('panel-content');
+  const seasonOrder = ['spring', 'summer', 'autumn', 'winter'];
+  const seasonsHtml = seasonOrder.map(s => {
+    const sd = p.seasons[s];
+    const label = SEASON_LABELS[s];
+    return `
+      <div class="season-card ${sd.peak ? 'peak' : ''}">
+        <div class="season-name">${label.jp}<span class="en">${label.en}</span></div>
+        <div class="season-food">${sd.food}<span class="en">${sd.en}</span></div>
+      </div>
+    `;
+  }).join('');
+  const sigHtml = p.signature.map(s => `
+    <li class="signature-item">
+      <div class="signature-name">${s.jp}</div>
+      <div class="signature-en">${s.en}</div>
+      <div class="signature-desc">${s.desc}</div>
+    </li>
+  `).join('');
+
+  content.innerHTML = `
+    <div class="panel-region">— ${REGION_LABELS[p.region].en} · ${REGION_LABELS[p.region].jp} —</div>
+    <div class="panel-num">No. ${String(p.id).padStart(2, '0')} / 47</div>
+    <h2 class="panel-name-jp">${p.jp}</h2>
+    <div class="panel-name-en">${p.en}</div>
+    <div class="panel-tagline">
+      ${p.tagline.jp}
+      <span class="en">${p.tagline.en}</span>
+    </div>
+    <div class="panel-section-head">Four Seasons · 四季</div>
+    <div class="season-grid">${seasonsHtml}</div>
+    <div class="panel-section-head">Signature Dishes · 名物</div>
+    <ul class="signature-list">${sigHtml}</ul>
+    <button class="panel-cta">Plan a Visit · 旅程を編む</button>
+  `;
+  document.getElementById('panel').classList.add('open');
+  document.getElementById('panel').setAttribute('aria-hidden', 'false');
+  document.getElementById('backdrop').classList.add('open');
+}
+
+function closePanel() {
+  document.getElementById('panel').classList.remove('open');
+  document.getElementById('panel').setAttribute('aria-hidden', 'true');
+  document.getElementById('backdrop').classList.remove('open');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderMap();
+  renderFeatured();
+
+  document.querySelectorAll('#region-filters .filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#region-filters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentRegion = btn.dataset.region;
+      applyFilters();
+    });
+  });
+  document.querySelectorAll('#season-filters .filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#season-filters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentSeasonFilter = btn.dataset.season;
+      applyFilters();
+    });
+  });
+
+  document.getElementById('panel-close').addEventListener('click', closePanel);
+  document.getElementById('backdrop').addEventListener('click', closePanel);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePanel();
+  });
+});
+</script>
+</body>
+</html>
