@@ -56,7 +56,62 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 2rem;
 }
+.header-left, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+.date-display {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-soft);
+  padding-right: 1.4rem;
+  border-right: 1px solid var(--line);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+body.lang-jp .date-display {
+  font-family: 'Shippori Mincho', serif;
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: none;
+}
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.18rem;
+  background: var(--bg);
+}
+.lang-btn {
+  background: transparent;
+  border: none;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-radius: 999px;
+  transition: all 0.22s;
+  line-height: 1.2;
+}
+.lang-btn[data-lang="jp"] { font-family: 'Shippori Mincho', serif; font-weight: 500; }
+.lang-btn[data-lang="en"] { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+.lang-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.lang-btn:hover:not(.active) { color: var(--accent); }
+
+/* Language visibility */
+body.lang-en .jp-only { display: none !important; }
+body.lang-jp .en-only { display: none !important; }
+
 .brand {
   display: flex;
   align-items: baseline;
@@ -571,8 +626,10 @@ nav a:hover { color: var(--accent); }
   color: var(--bg);
   border-color: var(--ink);
 }
+body.lang-jp .season-card.peak::before { content: '◆ 旬'; }
+body.lang-en .season-card.peak::before { content: '◆ Peak'; }
 .season-card.peak::before {
-  content: '◆ Peak Season';
+  content: '◆ Peak';
   position: absolute;
   top: -1px;
   right: -1px;
@@ -743,31 +800,42 @@ footer {
 .hero-meta { animation-delay: 0.55s; }
 </style>
 </head>
-<body>
+<body class="lang-jp">
 
 <header>
   <div class="container header-inner">
-    <a href="#" class="brand">
-      <span class="brand-mark">旬</span>
-      <span class="brand-name">Shun</span>
-    </a>
-    <nav>
-      <ul>
-        <li><a href="#map">Atlas</a></li>
-        <li><a href="#season">In Season</a></li>
-        <li><a href="#about">Philosophy</a></li>
-      </ul>
-    </nav>
+    <div class="header-left">
+      <div class="date-display" id="date-display"></div>
+      <a href="#" class="brand">
+        <span class="brand-mark">旬</span>
+        <span class="brand-name">Shun</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <nav>
+        <ul>
+          <li><a href="#map" class="jp-only">地図</a><a href="#map" class="en-only">Atlas</a></li>
+          <li><a href="#season" class="jp-only">旬</a><a href="#season" class="en-only">In Season</a></li>
+          <li><a href="#about" class="jp-only">哲学</a><a href="#about" class="en-only">Philosophy</a></li>
+        </ul>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="jp">日本語</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+    </div>
   </div>
 </header>
 
 <section class="hero">
   <div class="container hero-inner">
     <div class="hero-eyebrow">A Seasonal Atlas of Japanese Cuisine</div>
-    <h1 class="hero-title-jp">旬を、地図で旅する。</h1>
-    <div class="hero-title-en">Travel Japan, one season &amp; one taste at a time.</div>
+    <h1 class="hero-title-jp jp-only">旬を、地図で旅する。</h1>
+    <h1 class="hero-title-jp en-only" style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400;">Travel Japan, one taste at a time.</h1>
+    <div class="hero-title-en jp-only">Travel Japan, one season &amp; one taste at a time.</div>
+    <div class="hero-title-en en-only" style="font-family: 'Shippori Mincho', serif; font-style: normal;">旬を、地図で旅する。</div>
     <div class="hero-meta">
-      <span>Now in season</span>
+      <span class="jp-only">いま旬</span><span class="en-only">Now in season</span>
       <span class="sep">/</span>
       <strong id="current-season">晩春 · Late Spring</strong>
       <span class="sep">/</span>
@@ -780,8 +848,10 @@ footer {
   <div class="container">
     <div class="section-head">
       <div class="eyebrow">— Now on the Table —</div>
-      <h2>いま、旬を迎える土地</h2>
-      <div class="sub">Three prefectures whose finest moment is right now.</div>
+      <h2 class="jp-only">いま、旬を迎える土地</h2>
+      <h2 class="en-only" style="font-family: 'Cormorant Garamond', serif; font-style: italic;">Where the season peaks, right now.</h2>
+      <div class="sub jp-only">いま最も輝く三県を、旬の食材とともに。</div>
+      <div class="sub en-only">Three prefectures whose finest moment is right now.</div>
     </div>
     <div class="featured-strip" id="featured-strip"></div>
   </div>
@@ -791,8 +861,10 @@ footer {
   <div class="container">
     <div class="section-head">
       <div class="eyebrow">— Forty-Seven Prefectures —</div>
-      <h2>四十七都道府県、味の地図</h2>
-      <div class="sub">Tap a prefecture to discover its season.</div>
+      <h2 class="jp-only">四十七都道府県、味の地図</h2>
+      <h2 class="en-only" style="font-family: 'Cormorant Garamond', serif; font-style: italic;">A Map of Forty-Seven Tastes</h2>
+      <div class="sub jp-only">県をタップして、その土地の四季を旅する。</div>
+      <div class="sub en-only">Tap a prefecture to discover its season.</div>
     </div>
 
     <div class="filters">
@@ -821,8 +893,8 @@ footer {
     <div class="map-wrap" id="map-wrap"></div>
 
     <div class="map-legend">
-      <div class="legend-item"><span class="legend-swatch default"></span>すべての都道府県 / All prefectures</div>
-      <div class="legend-item"><span class="legend-swatch season"></span>選択した旬の名産地 / In selected season</div>
+      <div class="legend-item"><span class="legend-swatch default"></span><span class="jp-only">すべての都道府県</span><span class="en-only">All prefectures</span></div>
+      <div class="legend-item"><span class="legend-swatch season"></span><span class="jp-only">選択した旬の名産地</span><span class="en-only">In selected season</span></div>
     </div>
   </div>
 </section>
@@ -831,42 +903,54 @@ footer {
   <div class="container">
     <div class="section-head">
       <div class="eyebrow">— Philosophy —</div>
-      <h2>旬を尊ぶということ</h2>
-      <div class="sub">On honouring the season.</div>
+      <h2 class="jp-only">旬を尊ぶということ</h2>
+      <h2 class="en-only" style="font-family: 'Cormorant Garamond', serif; font-style: italic;">On Honouring the Season</h2>
+      <div class="sub jp-only">季節を敬い、土地を敬うこと。</div>
+      <div class="sub en-only">On honouring the season.</div>
     </div>
     <div class="about-grid">
       <div class="about-text">
-        <p>
+        <p class="jp-only">
           日本料理の真髄は、素材の最も輝く瞬間 — 旬 — を見極め、その土地でしか味わえない一皿として供することにあります。
           四季が織りなす七十二の小さな季節（七十二候）が、北は流氷の海から南の珊瑚礁まで、それぞれの地に固有の食文化を育んできました。
         </p>
-        <p class="en">
+        <p class="en en-only">
           The soul of Japanese cuisine lies in <em>shun</em> — the fleeting peak when an ingredient achieves its truest form, served where it is grown, caught, or fermented.
           From the drift ice of the north to the coral seas of the south, seventy-two micro-seasons have shaped a culinary geography unlike any other.
         </p>
       </div>
       <div class="principle">
-        <h3>Three principles<span class="en">— Editorial Compass —</span></h3>
+        <h3>
+          <span class="jp-only">三つの指針</span><span class="en-only">Three principles</span>
+          <span class="en jp-only">— Editorial Compass —</span>
+          <span class="en en-only" style="display: block;">— 編集の羅針盤 —</span>
+        </h3>
         <ol class="principle-list">
           <li>
             <span class="num">I.</span>
             <div>
-              <div class="text-jp">その土地で、その季節に。</div>
-              <div class="text-en">Eat it where it's from, when it's at its best.</div>
+              <div class="text-jp jp-only">その土地で、その季節に。</div>
+              <div class="text-jp en-only" style="font-family: 'Cormorant Garamond', serif; font-style: italic;">Eat it where it's from, when it's at its best.</div>
+              <div class="text-en jp-only">Eat it where it's from, when it's at its best.</div>
+              <div class="text-en en-only" style="font-family: 'Shippori Mincho', serif; font-style: normal;">その土地で、その季節に。</div>
             </div>
           </li>
           <li>
             <span class="num">II.</span>
             <div>
-              <div class="text-jp">作り手の物語を辿る。</div>
-              <div class="text-en">Follow the hands that grow, catch, and prepare.</div>
+              <div class="text-jp jp-only">作り手の物語を辿る。</div>
+              <div class="text-jp en-only" style="font-family: 'Cormorant Garamond', serif; font-style: italic;">Follow the hands that grow, catch, and prepare.</div>
+              <div class="text-en jp-only">Follow the hands that grow, catch, and prepare.</div>
+              <div class="text-en en-only" style="font-family: 'Shippori Mincho', serif; font-style: normal;">作り手の物語を辿る。</div>
             </div>
           </li>
           <li>
             <span class="num">III.</span>
             <div>
-              <div class="text-jp">旅程は、季節が決める。</div>
-              <div class="text-en">Let the season — not the calendar — choose your itinerary.</div>
+              <div class="text-jp jp-only">旅程は、季節が決める。</div>
+              <div class="text-jp en-only" style="font-family: 'Cormorant Garamond', serif; font-style: italic;">Let the season — not the calendar — choose your itinerary.</div>
+              <div class="text-en jp-only">Let the season — not the calendar — choose your itinerary.</div>
+              <div class="text-en en-only" style="font-family: 'Shippori Mincho', serif; font-style: normal;">旅程は、季節が決める。</div>
             </div>
           </li>
         </ol>
@@ -884,8 +968,8 @@ footer {
 <footer>
   <div class="container">
     <div class="footer-mark">旬</div>
-    <div class="footer-text">A culinary atlas of Japan, season by season.</div>
-    <div class="footer-text">日本の四季を、味わいの地図として。</div>
+    <div class="footer-text jp-only">日本の四季を、味わいの地図として。</div>
+    <div class="footer-text en-only">A culinary atlas of Japan, season by season.</div>
     <div class="footer-meta">Prototype · 2026</div>
     <div class="footer-meta" style="margin-top: 0.6rem; font-size: 0.7rem; opacity: 0.7;">
       Map data: <a href="https://github.com/geolonia/japanese-prefectures" style="color: inherit;">Geolonia</a> · GFDL
@@ -1553,11 +1637,19 @@ function renderFeatured() {
     const card = document.createElement('div');
     card.className = 'featured-card';
     const dish = p.seasons[CURRENT_SEASON];
+    const isEn = currentLang === 'en';
+    const region = isEn ? REGION_LABELS[p.region].en : REGION_LABELS[p.region].jp;
+    const primaryName = isEn ? p.en : p.jp;
+    const secondaryName = isEn ? p.jp : p.en;
+    const primaryDish = isEn ? dish.en : dish.food;
+    const secondaryDish = isEn ? dish.food : dish.en;
+    const primaryStyle = isEn ? "font-family: 'Cormorant Garamond', serif; font-style: italic;" : '';
+    const secondaryStyle = isEn ? "font-family: 'Shippori Mincho', serif; font-style: normal;" : '';
     card.innerHTML = `
-      <div class="label">— ${REGION_LABELS[p.region].en} —</div>
-      <div class="name-jp">${p.jp}</div>
-      <div class="name-en">${p.en}</div>
-      <div class="dish">${dish.food}<span class="en">${dish.en}</span></div>
+      <div class="label">— ${region} —</div>
+      <div class="name-jp" style="${primaryStyle}">${primaryName}</div>
+      <div class="name-en" style="${secondaryStyle}">${secondaryName}</div>
+      <div class="dish" style="${primaryStyle}">${primaryDish}<span class="en" style="${secondaryStyle}">${secondaryDish}</span></div>
     `;
     card.addEventListener('click', () => openPanel(id));
     strip.appendChild(card);
@@ -1588,41 +1680,73 @@ function applyFilters() {
 function openPanel(id) {
   const p = PREFECTURES.find(x => x.id === id);
   if (!p) return;
+  const isEn = currentLang === 'en';
   const content = document.getElementById('panel-content');
   const seasonOrder = ['spring', 'summer', 'autumn', 'winter'];
+  const peakLabel = isEn ? 'Peak' : '旬';
   const seasonsHtml = seasonOrder.map(s => {
     const sd = p.seasons[s];
     const label = SEASON_LABELS[s];
+    const primaryName = isEn ? label.en : label.jp;
+    const secondaryName = isEn ? label.jp : label.en;
+    const primaryFood = isEn ? sd.en : sd.food;
+    const secondaryFood = isEn ? sd.food : sd.en;
+    const nameStyle = isEn ? "font-family: 'Cormorant Garamond', serif; font-style: italic;" : '';
+    const secNameStyle = isEn ? "font-family: 'Shippori Mincho', serif; font-style: normal;" : '';
+    const foodStyle = isEn ? "font-family: 'Cormorant Garamond', serif; font-style: italic;" : '';
+    const secFoodStyle = isEn ? "font-family: 'Shippori Mincho', serif; font-style: normal;" : '';
     return `
       <div class="season-card ${sd.peak ? 'peak' : ''}">
-        <div class="season-name">${label.jp}<span class="en">${label.en}</span></div>
-        <div class="season-food">${sd.food}<span class="en">${sd.en}</span></div>
+        <div class="season-name" style="${nameStyle}">${primaryName}<span class="en" style="${secNameStyle}">${secondaryName}</span></div>
+        <div class="season-food" style="${foodStyle}">${primaryFood}<span class="en" style="${secFoodStyle}">${secondaryFood}</span></div>
       </div>
     `;
   }).join('');
-  const sigHtml = p.signature.map(s => `
-    <li class="signature-item">
-      <div class="signature-name">${s.jp}</div>
-      <div class="signature-en">${s.en}</div>
-      <div class="signature-desc">${s.desc}</div>
-    </li>
-  `).join('');
+  const sigHtml = p.signature.map(s => {
+    const primaryName = isEn ? s.en : s.jp;
+    const secondaryName = isEn ? s.jp : s.en;
+    const desc = isEn ? (s.descEn || s.desc) : s.desc;
+    const nameStyle = isEn ? "font-family: 'Cormorant Garamond', serif; font-style: italic;" : '';
+    const enStyle = isEn ? "font-family: 'Shippori Mincho', serif; font-style: normal; color: var(--ink-soft);" : '';
+    return `
+      <li class="signature-item">
+        <div class="signature-name" style="${nameStyle}">${primaryName}</div>
+        <div class="signature-en" style="${enStyle}">${secondaryName}</div>
+        <div class="signature-desc">${desc}</div>
+      </li>
+    `;
+  }).join('');
+
+  const primaryRegion = isEn ? REGION_LABELS[p.region].en : REGION_LABELS[p.region].jp;
+  const secondaryRegion = isEn ? REGION_LABELS[p.region].jp : REGION_LABELS[p.region].en;
+  const primaryName = isEn ? p.en : p.jp;
+  const secondaryName = isEn ? p.jp : p.en;
+  const primaryTag = isEn ? p.tagline.en : p.tagline.jp;
+  const secondaryTag = isEn ? p.tagline.jp : p.tagline.en;
+  const fourSeasonsLabel = isEn ? 'Four Seasons · 四季' : '四季 · Four Seasons';
+  const signatureLabel = isEn ? 'Signature Dishes · 名物' : '名物 · Signature Dishes';
+  const ctaLabel = isEn ? 'Plan a Visit · 旅程を編む' : '旅程を編む · Plan a Visit';
+  const nameStyleP = isEn ? "font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400;" : '';
+  const nameStyleS = isEn ? "font-family: 'Shippori Mincho', serif; font-style: normal;" : '';
+  const tagStyle = isEn ? "font-family: 'Cormorant Garamond', serif; font-style: italic;" : '';
+  const tagSecStyle = isEn ? "font-family: 'Shippori Mincho', serif; font-style: normal;" : '';
 
   content.innerHTML = `
-    <div class="panel-region">— ${REGION_LABELS[p.region].en} · ${REGION_LABELS[p.region].jp} —</div>
+    <div class="panel-region">— ${primaryRegion} · ${secondaryRegion} —</div>
     <div class="panel-num">No. ${String(p.id).padStart(2, '0')} / 47</div>
-    <h2 class="panel-name-jp">${p.jp}</h2>
-    <div class="panel-name-en">${p.en}</div>
-    <div class="panel-tagline">
-      ${p.tagline.jp}
-      <span class="en">${p.tagline.en}</span>
+    <h2 class="panel-name-jp" style="${nameStyleP}">${primaryName}</h2>
+    <div class="panel-name-en" style="${nameStyleS}">${secondaryName}</div>
+    <div class="panel-tagline" style="${tagStyle}">
+      ${primaryTag}
+      <span class="en" style="${tagSecStyle}">${secondaryTag}</span>
     </div>
-    <div class="panel-section-head">Four Seasons · 四季</div>
+    <div class="panel-section-head">${fourSeasonsLabel}</div>
     <div class="season-grid">${seasonsHtml}</div>
-    <div class="panel-section-head">Signature Dishes · 名物</div>
+    <div class="panel-section-head">${signatureLabel}</div>
     <ul class="signature-list">${sigHtml}</ul>
-    <button class="panel-cta">Plan a Visit · 旅程を編む</button>
+    <button class="panel-cta">${ctaLabel}</button>
   `;
+  document.getElementById('panel-content').dataset.openId = String(p.id);
   document.getElementById('panel').classList.add('open');
   document.getElementById('panel').setAttribute('aria-hidden', 'false');
   document.getElementById('backdrop').classList.add('open');
@@ -1634,9 +1758,74 @@ function closePanel() {
   document.getElementById('backdrop').classList.remove('open');
 }
 
+let currentLang = (typeof localStorage !== 'undefined' && localStorage.getItem('shun-lang')) || 'jp';
+
+const HERO_META_LABELS = {
+  spring: { jp: '晩春', en: 'Late Spring' },
+  summer: { jp: '盛夏', en: 'High Summer' },
+  autumn: { jp: '晩秋', en: 'Late Autumn' },
+  winter: { jp: '深冬', en: 'Deep Winter' }
+};
+
+function updateDateDisplay() {
+  const el = document.getElementById('date-display');
+  if (!el) return;
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = d.getMonth() + 1;
+  const day = d.getDate();
+  if (currentLang === 'jp') {
+    const jpWeek = ['日', '月', '火', '水', '木', '金', '土'][d.getDay()];
+    el.textContent = `${y}年${m}月${day}日（${jpWeek}）`;
+  } else {
+    const enMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const enWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()];
+    el.textContent = `${enMonths[d.getMonth()]} ${day}, ${y} · ${enWeek}`;
+  }
+}
+
+function updateHeroMeta() {
+  const seasonEl = document.getElementById('current-season');
+  const monthEl = document.getElementById('current-month');
+  if (!seasonEl) return;
+  const label = HERO_META_LABELS[CURRENT_SEASON];
+  const d = new Date();
+  if (currentLang === 'jp') {
+    seasonEl.textContent = label.jp;
+    monthEl.textContent = `${d.getMonth() + 1}月`;
+  } else {
+    seasonEl.textContent = label.en;
+    const enMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    monthEl.textContent = enMonths[d.getMonth()];
+  }
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.body.classList.toggle('lang-jp', lang === 'jp');
+  document.body.classList.toggle('lang-en', lang === 'en');
+  document.documentElement.lang = lang === 'jp' ? 'ja' : 'en';
+  if (typeof localStorage !== 'undefined') localStorage.setItem('shun-lang', lang);
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  updateDateDisplay();
+  updateHeroMeta();
+  renderFeatured();
+  if (document.getElementById('panel').classList.contains('open')) {
+    const open = document.getElementById('panel-content').dataset.openId;
+    if (open) openPanel(Number(open));
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  setLang(currentLang);
   renderMap();
   renderFeatured();
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.lang));
+  });
 
   document.querySelectorAll('#region-filters .filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
